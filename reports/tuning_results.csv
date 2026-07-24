@@ -1,0 +1,3 @@
+model,accuracy,precision,recall,f1,roc_auc,best_params,cv_roc_auc
+Random Forest (Tuned),0.7402010050251256,0.43521594684385384,0.5968109339407744,0.5033621517771374,0.7699610362335123,"{""clf__n_estimators"": 200, ""clf__min_samples_split"": 2, ""clf__min_samples_leaf"": 4, ""clf__max_depth"": 8}",0.779932272118751
+XGBoost (Tuned),0.7296482412060301,0.423963133640553,0.6287015945330297,0.5064220183486239,0.7721655071531484,"{""clf__subsample"": 0.7, ""clf__n_estimators"": 200, ""clf__max_depth"": 3, ""clf__learning_rate"": 0.01, ""clf__colsample_bytree"": 0.85}",0.7796661322376593

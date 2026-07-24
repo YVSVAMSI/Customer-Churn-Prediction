@@ -1,0 +1,16 @@
+,0
+tenure,0.3171465962731119
+ContractDurationMonths,0.156236382439463
+ServiceCount,0.1184221682210668
+InternetService_Fiber optic,0.10299696444302618
+StreamingTV_Yes,0.029126695854102946
+PaperlessBilling_Yes,0.02540804901010714
+MonthlyCharges,0.023090023515009165
+OnlineBackup_Yes,0.02266790514489709
+StreamingMovies_Yes,0.02115120618465687
+PaymentMethod_Electronic check,0.017830566515871865
+MultipleLines_Yes,0.01755827350070018
+PaymentMethod_Mailed check,0.014935086464260198
+DeviceProtection_Yes,0.01334779829377857
+TotalServiceScore,0.012074654976776953
+MultipleLines_No phone service,0.01030446068833914

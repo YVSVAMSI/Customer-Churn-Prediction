@@ -1,0 +1,9 @@
+{
+  "model": "Gradient Boosting",
+  "accuracy": 0.7587939698492462,
+  "precision": 0.4590818363273453,
+  "recall": 0.5239179954441914,
+  "f1": 0.48936170212765956,
+  "roc_auc": 0.774470581842268,
+  "best_model_name": "Gradient Boosting"
+}
