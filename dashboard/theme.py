@@ -78,10 +78,14 @@ _CSS = """
     color: var(--ds-text);
 }
 
+/* Streamlit's fixed header bar occludes content at low padding and only
+   hosts the deploy/status menu; remove it and reclaim the space. */
+header[data-testid="stHeader"] { display: none; }
+
 [data-testid="stMainBlockContainer"] {
-    max-width: 1180px;
-    padding-top: 1.75rem;
-    padding-bottom: 3.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 3.5rem 2.5rem;
 }
 
 h1, h2, h3 {
@@ -338,11 +342,11 @@ div[data-testid="stFileUploaderDropzone"]:hover {
 }
 
 /* ---- responsive ---- */
+@media (max-width: 1280px) {
+    [data-testid="stMainBlockContainer"] { padding-left: 1.75rem; padding-right: 1.75rem; }
+}
 @media (max-width: 1100px) {
-    [data-testid="stMainBlockContainer"] {
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-    }
+    [data-testid="stMainBlockContainer"] { padding-left: 1.5rem; padding-right: 1.5rem; }
 }
 @media (max-width: 820px) {
     [data-testid="stMainBlockContainer"] {
@@ -470,27 +474,40 @@ def apply_chart_style(fig, title=None, x_title=None, y_title=None,
 
     Owns fonts, colors, margins, gridlines, hover and legend treatment so all
     pages share one visual language. Call after building the figure.
+
+    Note: object-valued layout keys (title, legend) must only be included when
+    actually set — passing None would serialize as an empty object and
+    plotly.js renders that as a literal "undefined" title.
     """
-    title_font = dict(family=CHART_FONT, size=15, weight=600, color=TEXT)
-    fig.update_layout(
+    layout = dict(
         font=dict(family=CHART_FONT, size=13, color=TEXT_SECONDARY),
-        title=dict(text=title, font=title_font, x=0, xanchor="left") if title else None,
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=8, r=8, t=44 if title else 12, b=8),
-        height=height,
         colorway=SEQUENCE_COLORS,
         showlegend=show_legend,
-        legend=dict(
-            orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1,
-            title=dict(text=legend_title, font=dict(size=12)) if legend_title else None,
-            font=dict(size=12.5),
-        ) if show_legend else None,
         hoverlabel=dict(
             bgcolor="#FFFFFF", bordercolor="#E6E1D7",
             font=dict(family=CHART_FONT, size=12.5, color=TEXT),
         ),
     )
+    if height:
+        layout["height"] = height
+    if title:
+        layout["title"] = dict(
+            text=title,
+            font=dict(family=CHART_FONT, size=15, weight=600, color=TEXT),
+            x=0, xanchor="left",
+        )
+    if show_legend:
+        legend = dict(
+            orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1,
+            font=dict(size=12.5),
+        )
+        if legend_title:
+            legend["title"] = dict(text=legend_title, font=dict(size=12))
+        layout["legend"] = legend
+    fig.update_layout(**layout)
     axis = dict(
         gridcolor="#EDE9DF", zeroline=False,
         tickfont=dict(size=12, color=TEXT_SECONDARY), automargin=True,

@@ -48,7 +48,7 @@ def render():
             text=retention["retention_rate"].round(1).astype(str) + "%",
         )
         fig.update_traces(marker_color=ACCENT, textposition="outside")
-        apply_chart_style(fig, y_title="Retention rate (%)")
+        apply_chart_style(fig, y_title="Retention rate (%)", height=420)
         fig.update_layout(showlegend=False)
         st.plotly_chart(fig, width="stretch")
 
@@ -60,7 +60,7 @@ def render():
         )
         fig2 = px.bar(revenue_at_risk, x="revenue_at_risk", y="State", orientation="h")
         fig2.update_traces(marker_color=RUST)
-        apply_chart_style(fig2, x_title="Monthly revenue at risk ($)")
+        apply_chart_style(fig2, x_title="Monthly revenue at risk ($)", height=420)
         fig2.update_layout(
             showlegend=False, yaxis=dict(autorange="reversed"),
         )

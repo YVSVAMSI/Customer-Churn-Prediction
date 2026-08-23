@@ -49,7 +49,7 @@ def render():
         color_discrete_map=CHURN_COLORS,
         title="Churn Count by Contract Type",
     )
-    apply_chart_style(fig1, y_title="Customers", show_legend=True, legend_title="Churn")
+    apply_chart_style(fig1, y_title="Customers", show_legend=True, legend_title="Churn", height=400)
     fig1.update_xaxes(title_text=None)
     st.plotly_chart(fig1, width="stretch")
 
@@ -61,7 +61,7 @@ def render():
         title="Tenure vs. Monthly Charges",
     )
     apply_chart_style(fig2, x_title="Tenure (months)", y_title="Monthly charges ($)",
-                      show_legend=True, legend_title="Churn")
+                      show_legend=True, legend_title="Churn", height=450)
     st.plotly_chart(fig2, width="stretch")
 
     fig3 = px.sunburst(
@@ -69,5 +69,5 @@ def render():
         color_discrete_sequence=SEQUENCE_COLORS,
         title="Churn Breakdown: Contract → Internet Service",
     )
-    apply_chart_style(fig3)
+    apply_chart_style(fig3, height=500)
     st.plotly_chart(fig3, width="stretch")
