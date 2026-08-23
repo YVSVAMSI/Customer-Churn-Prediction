@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from data_loader import load_feature_importance, load_predictor
-from theme import risk_badge_html, section
+from theme import card, kpi_label, risk_badge_html, section
 
 RECOMMENDED_ACTIONS = {
     "High": [
@@ -37,7 +37,7 @@ def _customer_form():
             tenure = st.slider("Tenure (months)", 0, 72, 12)
             state = st.selectbox("State", [
                 "California", "Texas", "New York", "Florida", "Illinois", "Pennsylvania",
-                "Ohio", "Georgia", "North Carolina", "Michigan", "Other",
+                "Ohio", "Georgia", "North Carolina", "Michigan",
             ])
 
         with c2:
@@ -69,7 +69,7 @@ def _customer_form():
             )
 
         st.write("")
-        submitted = st.form_submit_button("Predict churn risk", width="stretch")
+        submitted = st.form_submit_button("Predict churn risk", type="primary", width="stretch")
 
     if not submitted:
         return None
@@ -88,17 +88,13 @@ def _customer_form():
 
 def _render_result(result):
     st.write("")
-    with st.container(border=True):
+    with card():
         section("Prediction result")
         top = st.columns(3)
         top[0].metric("Prediction", result["churn_prediction"])
         top[1].metric("Churn probability", f"{result['churn_probability']:.1%}")
         with top[2]:
-            st.markdown(
-                "<div style='font-size:0.78rem; font-weight:500; color:var(--text-secondary); "
-                "text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.5rem;'>Risk tier</div>",
-                unsafe_allow_html=True,
-            )
+            kpi_label("Risk tier")
             st.markdown(risk_badge_html(result["risk_tier"]), unsafe_allow_html=True)
 
         st.progress(min(max(result["churn_probability"], 0.0), 1.0))

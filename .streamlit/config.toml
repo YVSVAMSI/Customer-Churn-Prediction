@@ -1,0 +1,52 @@
+# Design-system source of truth for native Streamlit theming (v1.60+).
+# Extended tokens used by custom components live in dashboard/theme.py
+# (--root custom properties) and must stay aligned with the values below.
+
+[theme]
+base = "light"
+
+# Typography — Inter loaded natively by Streamlit (replaces the old CSS @import)
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+# Core palette — warm neutral surfaces with a restrained forest-green accent
+primaryColor = "#3B5D52"
+backgroundColor = "#F7F5F1"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#26251F"
+borderColor = "#E6E1D7"
+linkColor = "#3B5D52"
+showWidgetBorder = true
+
+# Radii — one consistent corner language (cards 10px, controls 8px)
+baseRadius = "0.625rem"
+buttonRadius = "0.5rem"
+
+# Dataframes
+dataframeBorderColor = "#E6E1D7"
+dataframeHeaderBackgroundColor = "#F1EEE7"
+
+# Metrics
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 600
+
+# Semantic colors (alerts, metric deltas, statuses)
+redColor = "#A93C26"
+redBackgroundColor = "#FAECE8"
+yellowColor = "#93690E"
+yellowBackgroundColor = "#FBF2DD"
+greenColor = "#2F6B4C"
+greenBackgroundColor = "#E9F3ED"
+blueColor = "#34618C"
+blueBackgroundColor = "#EBF2F8"
+grayColor = "#6E6A60"
+grayBackgroundColor = "#F1EEE7"
+
+# Default chart palette for any series without explicit colors
+chartCategoricalColors = ["#3B5D52", "#A93C26", "#D9A441", "#7E988B", "#94A7BD", "#C2A36B"]
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[server]
+runOnSave = true

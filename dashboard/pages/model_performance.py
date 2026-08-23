@@ -10,7 +10,7 @@ from data_loader import (
     load_model_comparison,
     load_smote_comparison,
 )
-from theme import section, status_pill
+from theme import ACCENT, apply_chart_style, figure_title, section, status_pill
 
 EVAL_FIGURES = [
     ("confusion_matrix.png", "Confusion Matrix"),
@@ -18,20 +18,12 @@ EVAL_FIGURES = [
     ("precision_recall_curves.png", "Precision-Recall Curves"),
 ]
 
-CHART_LAYOUT = dict(
-    font_family="Inter, sans-serif",
-    plot_bgcolor="rgba(0,0,0,0)",
-    paper_bgcolor="rgba(0,0,0,0)",
-    margin=dict(l=10, r=10, t=30, b=10),
-    showlegend=False,
-)
-
 
 def _importance_chart(df, top_n=10):
     top = df.head(top_n).sort_values("importance")
     fig = px.bar(top, x="importance", y="feature", orientation="h")
-    fig.update_traces(marker_color="#3B5D52")
-    fig.update_layout(**CHART_LAYOUT, xaxis_title="Relative importance", yaxis_title=None)
+    fig.update_traces(marker_color=ACCENT)
+    apply_chart_style(fig, x_title="Relative importance")
     return fig
 
 
@@ -77,7 +69,7 @@ def render():
         path = figure_path(fname)
         if path.exists():
             with cols[i]:
-                st.markdown(f"**{title}**")
+                figure_title(title)
                 st.image(str(path), width="stretch")
 
     st.write("")
@@ -97,5 +89,5 @@ def render():
 
     shap_path = figure_path("shap_summary.png")
     if shap_path.exists():
-        st.markdown("**SHAP summary**")
+        figure_title("SHAP summary")
         st.image(str(shap_path), width="stretch")

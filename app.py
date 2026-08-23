@@ -40,8 +40,7 @@ selection = top_nav(list(PAGES.keys()))
 PAGES[selection].render()
 
 st.markdown(
-    "<div style='margin-top:3rem; padding-top:1rem; border-top:1px solid #E7E2D9; "
-    "font-size:0.78rem; color:#96917F;'>"
+    "<div class='app-footer'>"
     "Python &middot; SQL &middot; PySpark &middot; Pandas &middot; Scikit-learn &middot; "
     "XGBoost &middot; Imbalanced-learn &middot; Streamlit"
     "</div>",

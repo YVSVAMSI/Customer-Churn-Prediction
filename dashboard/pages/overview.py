@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from data_loader import ROOT_DIR, load_featured_data, load_final_metrics
-from theme import insight_card, section, status_pill
+from theme import insight_card, kpi_label, section, status_pill
 
 
 def _business_summary(df: pd.DataFrame) -> list[str]:
@@ -38,7 +38,7 @@ def render():
     metrics = load_final_metrics()
 
     st.markdown(
-        "<div class='section-desc' style='font-size:0.95rem; margin-top:-0.4rem;'>"
+        "<div class='page-intro'>"
         "A snapshot of the customer base, the deployed model, and where retention risk "
         "is concentrated."
         "</div>",
@@ -51,11 +51,7 @@ def render():
     top[1].metric("Tracked features", f"{df.shape[1] - 1}")
     top[2].metric("Churned to date", f"{(df['Churn'] == 'Yes').sum():,}")
     with top[3]:
-        st.markdown(
-            "<div style='font-size:0.78rem; font-weight:500; color:var(--text-secondary); "
-            "text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.45rem;'>Model status</div>",
-            unsafe_allow_html=True,
-        )
+        kpi_label("Model status")
         if metrics:
             status_pill(f"{metrics.get('best_model_name', metrics.get('model'))} · deployed", tone="positive")
             st.caption(f"ROC-AUC {metrics['roc_auc']:.3f} on the held-out test set")
@@ -66,16 +62,10 @@ def render():
     section("Business summary", "What the data says about churn drivers today.")
     summary_lines = _business_summary(df)
     cols = st.columns(2)
-    cols[0].markdown(
-        f'<div class="insight-card"><div class="insight-label">Headline</div>'
-        f'<div class="insight-text">{summary_lines[0]}</div></div>',
-        unsafe_allow_html=True,
-    )
-    cols[1].markdown(
-        f'<div class="insight-card"><div class="insight-label">Strongest lever</div>'
-        f'<div class="insight-text">{summary_lines[1]}</div></div>',
-        unsafe_allow_html=True,
-    )
+    with cols[0]:
+        insight_card("Headline", summary_lines[0])
+    with cols[1]:
+        insight_card("Strongest lever", summary_lines[1])
 
     st.write("")
     section("Recent insights")

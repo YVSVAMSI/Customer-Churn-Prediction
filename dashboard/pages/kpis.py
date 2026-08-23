@@ -4,15 +4,7 @@ import plotly.express as px
 import streamlit as st
 
 from data_loader import load_featured_data
-from theme import section
-
-CHART_LAYOUT = dict(
-    font_family="Inter, sans-serif",
-    plot_bgcolor="rgba(0,0,0,0)",
-    paper_bgcolor="rgba(0,0,0,0)",
-    margin=dict(l=10, r=10, t=40, b=10),
-    title_font_size=15,
-)
+from theme import ACCENT, RUST, apply_chart_style, section
 
 
 def render():
@@ -55,8 +47,9 @@ def render():
             retention, x="Contract", y="retention_rate",
             text=retention["retention_rate"].round(1).astype(str) + "%",
         )
-        fig.update_traces(marker_color="#3B5D52", textposition="outside")
-        fig.update_layout(**CHART_LAYOUT, yaxis_title="Retention rate (%)", xaxis_title=None, showlegend=False)
+        fig.update_traces(marker_color=ACCENT, textposition="outside")
+        apply_chart_style(fig, y_title="Retention rate (%)")
+        fig.update_layout(showlegend=False)
         st.plotly_chart(fig, width="stretch")
 
     with right:
@@ -66,9 +59,9 @@ def render():
             .sort_values(ascending=False).head(10).reset_index(name="revenue_at_risk")
         )
         fig2 = px.bar(revenue_at_risk, x="revenue_at_risk", y="State", orientation="h")
-        fig2.update_traces(marker_color="#A93C26")
+        fig2.update_traces(marker_color=RUST)
+        apply_chart_style(fig2, x_title="Monthly revenue at risk ($)")
         fig2.update_layout(
-            **CHART_LAYOUT, xaxis_title="Monthly revenue at risk ($)", yaxis_title=None,
-            yaxis=dict(autorange="reversed"), showlegend=False,
+            showlegend=False, yaxis=dict(autorange="reversed"),
         )
         st.plotly_chart(fig2, width="stretch")
